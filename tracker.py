@@ -53,10 +53,15 @@ class ExpenseTracker:
             json.dump(data, f)
 
     def load_back(self):
-        with open("expenses.json","r") as f:
-            data = json.load(f)
+        try:
+            with open("expenses.json", "r") as f:
+                data = json.load(f)
+        except FileNotFoundError:
+            return
+        except json.JSONDecodeError:
+            return    
         for item in data:
-            self.add(item["amount"],item["category"])
+            self.add(item["amount"], item["category"])
 
 
 
@@ -86,6 +91,7 @@ print("\n")
 #test save
 tracker.save()
 print("\n")
+
 #test load
 t2 = ExpenseTracker()
 t2.load_back()
