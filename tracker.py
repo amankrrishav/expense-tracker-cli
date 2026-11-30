@@ -1,3 +1,4 @@
+import argparse
 import json
 
 class Expense: #class uses Cap Words 
@@ -37,36 +38,74 @@ class ExpenseTracker:
             print (exp)   # will use __str__ to print the output 
 
     def by_category(self):
-        dict_total = {} # made this to store the key and its values
+        dict_total = {} # (dict) made this to store the key and its values
         for exp in self.expenses:
             if exp.category in dict_total: # this is how u see if key is present in a dict
-                dict_total[exp.category] += exp.amount 
+                dict_total[exp.category] += exp.amount #this is how we add to a dict. as we cannot use append or add methods here.
             else:
                 dict_total[exp.category] = exp.amount
         return dict_total            
 
     def save(self):
-        data = []
+        data = [] #list
         for exp in self.expenses:
-            data.append(exp.convert_to_dict())
-        with open("expenses.json", "w") as f:
-            json.dump(data, f)
-
-    def load_back(self):
+            data.append(exp.convert_to_dict())     
+        with open("expenses.json","w") as f:
+            json.dump(data,f)
+            
+        
+    def load_back(self): 
         try:
             with open("expenses.json", "r") as f:
                 data = json.load(f)
-        except FileNotFoundError:
+        except FileNotFoundError: #if file not found
             return
-        except json.JSONDecodeError:
+        except json.JSONDecodeError: #if File is there but no body in json
             return    
         for item in data:
             self.add(item["amount"], item["category"])
 
+    
+            
+
+
+parser = argparse.ArgumentParser()
+subparsers = parser.add_subparsers(dest="command")
+
+add_p = subparsers.add_parser("add")
+add_p.add_argument("--amount", type=float, required=True)
+add_p.add_argument("--category", required=True)
+
+subparsers.add_parser("list")
+subparsers.add_parser("total")
+
+args = parser.parse_args()
+
+tracker = ExpenseTracker()
+tracker.load_back()
+
+if args.command == "add":
+    tracker.add(args.amount, args.category)
+    tracker.save()
+    print("Added.")
+elif args.command == "list":
+    tracker.list_all()
+elif args.command == "total":
+    print(f"Total: {tracker.total()}")
+    print(tracker.by_category())
 
 
 
 
+
+'''
+#TESTS FOR PARSER
+python3 tracker.py add --amount 250 --category food
+python3 tracker.py add --amount 100 --category travel
+python3 tracker.py list
+python3 tracker.py total
+'''
+'''
 #TESTS
 tracker = ExpenseTracker()
 
@@ -97,3 +136,4 @@ t2 = ExpenseTracker()
 t2.load_back()
 t2.list_all()
 print(t2.total())
+'''
