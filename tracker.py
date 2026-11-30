@@ -1,5 +1,7 @@
 import argparse
+
 import json
+
 
 class Expense: #class uses Cap Words 
     def __init__(self,amount,category):
@@ -11,6 +13,7 @@ class Expense: #class uses Cap Words
 
     def convert_to_dict(self):
         return {"amount": self.amount,"category":self.category}  
+
 
 
 class ExpenseTracker:
@@ -45,6 +48,8 @@ class ExpenseTracker:
             else:
                 dict_total[exp.category] = exp.amount
         return dict_total            
+
+
 
     def save(self):
         data = [] #list
@@ -93,47 +98,3 @@ elif args.command == "list":
 elif args.command == "total":
     print(f"Total: {tracker.total()}")
     print(tracker.by_category())
-
-
-
-
-
-'''
-#TESTS FOR PARSER
-python3 tracker.py add --amount 250 --category food
-python3 tracker.py add --amount 100 --category travel
-python3 tracker.py list
-python3 tracker.py total
-'''
-'''
-#TESTS
-tracker = ExpenseTracker()
-
-#test .add()
-tracker.add(250,"food")
-print(f"Current total expenses of yours: {tracker.total()} ,Categories you have spent on: {tracker.name_of_category()}")
-tracker.add(300,"clothes")
-print(f"Current total expenses of yours: {tracker.total()} ,Categories you have spent on: {tracker.name_of_category()}")
-print("\n")
-#test list_all(), by_category()
-tracker.add(1000,"Service")
-tracker.add(12000,"clothes")
-tracker.add(500,"food")
-tracker.add(1500,"food")
-tracker.list_all()
-print(tracker.by_category())
-print("\n")
-#test convert_to_dict
-e = Expense(250, "food")
-print(e.convert_to_dict())
-print("\n")
-#test save
-tracker.save()
-print("\n")
-
-#test load
-t2 = ExpenseTracker()
-t2.load_back()
-t2.list_all()
-print(t2.total())
-'''
